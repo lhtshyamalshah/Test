@@ -11,8 +11,8 @@ A tiny leave tracker: an employee asks how many leave days they have left (S1). 
 ## Terms
 | Term | Meaning |
 | --- | --- |
-| Leave days left | The one total of leave days an employee still has. |
-| Workday | The HR system already in use that the app reads each number of leave days left from. |
+| Leave days left | The one total of every leave balance an employee has in Workday, added together. |
+| Workday | The HR system already in use that the app reads each employee's leave balances from. |
 
 ## Requirements
 
@@ -20,8 +20,9 @@ A tiny leave tracker: an employee asks how many leave days they have left (S1). 
 | FR id | Requirement | Acceptance criteria | Source |
 | --- | --- | --- | --- |
 | FR-01 | When an employee types a question in their own words about their leave days left, the app must answer with that number. | An employee types "How many leave days do I have left?" and the answer states one total. | S1, Q3, Q6 |
-| FR-02 | The app must take each number of leave days left from Workday. | The number in the answer matches Workday's number for that employee. | Q2, Q8 |
+| FR-02 | The app must add every leave balance Workday holds for an employee into that employee's leave days left. | The total in the answer equals all of that employee's leave balances in Workday, added together. | Q2, Q8, Q10 |
 | FR-04 | If the app gets no number from Workday, then the app must say the number is unavailable and to try again later. | An employee with no number recorded in Workday asks, and the answer says it is unavailable and to try again later. | Q7, Q8 |
+| FR-05 | If an employee asks about something other than their leave days left, then the app must say it only answers about leave days left. | An employee asks about something else, and the answer says the app only answers about leave days left. | Q9 |
 
 ### Sign-in
 | FR id | Requirement | Acceptance criteria | Source |
@@ -34,6 +35,7 @@ A tiny leave tracker: an employee asks how many leave days they have left (S1). 
 ## Out of scope
 - Use of the app by anyone other than employees: not in this version. (Q5)
 - A separate number for each type of leave: not in this version. (Q6)
+- Answers to questions about anything other than leave days left: not in this version. (Q9)
 
 ## Open questions
 | Id | Question | Changes | Who answers | Answer | Date |
@@ -46,10 +48,11 @@ A tiny leave tracker: an employee asks how many leave days they have left (S1). 
 | Q6 | Is the answer one total, or a separate number for each type of leave? | FR-01, Terms, Out of scope | Requester | Requester: "One total". | 27 Nov 2026 |
 | Q7 | What happens when the app cannot get an employee's number of leave days left from the HR system? | FR-04 | Requester | Requester: "Try again later". The app says the number is unavailable, including when none is recorded. | 27 Nov 2026 |
 | Q8 | Which HR system holds the numbers of leave days left? | FR-02, FR-04, Terms | Requester | Requester: "Workday". | 27 Nov 2026 |
-| Q9 | What happens when an employee types a question about something other than their leave days left? | FR-01, requirements | Requester | Open | 27 Nov 2026 |
-| Q10 | If Workday keeps more than one leave balance for an employee, which balances make up the one total? | FR-01, FR-02, Terms | Requester | Open | 27 Nov 2026 |
+| Q9 | What happens when an employee types a question about something other than their leave days left? | FR-05, Out of scope | Requester | Requester: "Say what it does". The app says it only answers about leave days left. | 27 Nov 2026 |
+| Q10 | If Workday keeps more than one leave balance for an employee, which balances make up the one total? | FR-02, Terms | Requester | Requester: "All balances". Every leave balance is added together. | 27 Nov 2026 |
+| Q11 | Does Workday record any of these leave balances in hours, and if so, how do hours count as days? | FR-02, Terms | Requester | Open | 27 Nov 2026 |
 
 ## Sources
 - S1: The request, 27 Nov 2026: "A tiny leave tracker: an employee asks how many leave days they have left. Keep the requirements to one short page."
 - S2: Check for an existing app, 27 Nov 2026: no app code, uploaded files or earlier documents were found.
-- S3: Requester's answers in chat, 27 Nov 2026, recorded against Q1 to Q8 in Open questions.
+- S3: Requester's answers in chat, 27 Nov 2026, recorded against Q1 to Q10 in Open questions.
